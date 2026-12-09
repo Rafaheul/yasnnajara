@@ -6,7 +6,7 @@ window.CENTRAL = {
   // WhatsApp da Yasnnajára, só números, com 55 + DDD. Ex.: "5512999998888"
   whatsapp: "5584992112122",
 
-  metodo:   "https://rafaheul.github.io/metodo-deusas-demo/",
+  metodo:   "https://deusas.yasnnajara.com.br/",
   essenza:  "https://club-energiza.vercel.app/",   // Círculo Essenza (hoje é o formulário de cadastro do Club Energiza)
   perfil:   "https://perfil.yasnnajara.com.br/",   // Perfil de Mercado Lucrativo: página de vendas (aberta em 23/11/2026; endereço próprio desde 09/12/2026)
   instagram:"https://instagram.com/yasnnajara_alves",
