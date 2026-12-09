@@ -159,3 +159,9 @@ html { overflow-x: clip; }
 .anima .carta .trat-capa { opacity: 0; transform: translateY(16px); }
 .anima .carta.vista .trat-capa { opacity: 1; transform: none; transition: opacity .8s cubic-bezier(.22,1,.36,1) .15s, transform .8s cubic-bezier(.22,1,.36,1) .15s; }
 @media (prefers-reduced-motion: reduce) { .trat-capa__foto { transition: none; } }
+
+/* 09/12/2026: preços e serviços em revisão (ver o comentário na lista, no index.html) */
+.servico[hidden] { display: none; }
+.carta__lista--sem-precos .servico__preco, .carta__lista--sem-precos .servico__pontos { display: none; }
+/* com 3 serviços à mostra: lado a lado no computador (tirar --tres quando voltarem os outros) */
+@media (min-width: 920px) { .carta__lista--tres { grid-template-columns: repeat(3, 1fr); column-gap: 40px; } }

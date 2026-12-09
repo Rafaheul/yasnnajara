@@ -19,7 +19,7 @@
 <link rel="stylesheet" href="assets/central.css?v=202611232300">
 <link rel="stylesheet" href="assets/vitrine.css?v=202611232300">
 <link rel="stylesheet" href="assets/secoes.css?v=202611232300">
-<link rel="stylesheet" href="assets/catalogo.css?v=202611232300">
+<link rel="stylesheet" href="assets/catalogo.css?v=202612091600">
 </head>
 <body>
 
@@ -110,7 +110,9 @@
           </div>
         </header>
         <!-- textos tirados do material da Yasnnajára (23/11/2026); a análise de todos é radiestésica -->
-        <ul class="carta__lista">
+        <!-- 09/12/2026: em revisão pela Yasnnajára. Para mostrar os PREÇOS de novo: tirar "carta__lista--sem-precos".
+             Para mostrar um SERVIÇO de novo: tirar o "hidden" do <li> dele (e o "carta__lista--tres" da lista). -->
+        <ul class="carta__lista carta__lista--sem-precos carta__lista--tres">
           <li class="servico">
             <span class="servico__linha"><h3 class="servico__nome">Harmonização de Chakras, Aura e Corpos Sutis</h3><i class="servico__pontos" aria-hidden="true"></i><span class="servico__preco"><small>R$</small>297</span></span>
             <p class="servico__texto">Uma avaliação energética dos seus principais centros de energia: o que está em harmonia e o que precisa de reequilíbrio.</p>
@@ -121,17 +123,17 @@
             <p class="servico__texto">Para romper os laços sutis que ainda prendem você a pessoas, lugares, objetos, lembranças ou situações que já não fazem parte do seu caminho.</p>
             <details class="servico__mais"><summary>O que a sessão avalia</summary><ul><li>Quais vínculos sutis ainda estão ativos;</li><li>Onde há acúmulo ou drenagem de energia;</li><li>Que cordões vibracionais (emocionais, mentais ou espirituais) ainda ligam você àquela experiência.</li></ul><p class="servico__fecho">Depois, é feito o rompimento amoroso e seguro dessas conexões, com limpeza e harmonização dos chakras e corpos sutis.</p></details>
             <a class="servico__agendar" data-servico="o Divórcio Energético">Agendar →</a></li>
-          <li class="servico">
+          <li class="servico" hidden>
             <span class="servico__linha"><h3 class="servico__nome">Harmonização de Relacionamentos</h3><i class="servico__pontos" aria-hidden="true"></i><span class="servico__preco"><small>R$</small>297</span></span>
             <p class="servico__texto">Para devolver compreensão, respeito e fluidez à relação entre duas ou mais pessoas. Não é fazer alguém mudar: é limpar o que atrapalha a convivência.</p>
             <details class="servico__mais"><summary>O que a sessão avalia</summary><ul><li>Bloqueios que dificultam a comunicação;</li><li>Padrões repetidos de conflito, mágoa ou ressentimento;</li><li>Desequilíbrios nos chakras ligados à expressão, ao amor, ao poder pessoal e à segurança;</li><li>Influências externas (ambientes, memórias ou energias coletivas) que afetam o vínculo.</li></ul></details>
             <a class="servico__agendar" data-servico="a Harmonização de Relacionamentos">Agendar →</a></li>
-          <li class="servico">
+          <li class="servico" hidden>
             <span class="servico__linha"><h3 class="servico__nome">Harmonização Familiar</h3><i class="servico__pontos" aria-hidden="true"></i><span class="servico__preco"><small>R$</small>297</span></span>
             <p class="servico__texto">Para devolver harmonia, respeito e fluidez à convivência da família, qualquer que seja a composição ou a idade de cada um.</p>
             <details class="servico__mais"><summary>O que a sessão avalia</summary><ul><li>Padrões que geram conflitos ou atritos;</li><li>Emoções reprimidas ou não ditas que pesam no clima da casa;</li><li>Desalinhamentos nos chakras ligados à convivência, à comunicação e à empatia;</li><li>Interferências externas (ambiente, desgaste emocional, histórico familiar).</li></ul></details>
             <a class="servico__agendar" data-servico="a Harmonização Familiar">Agendar →</a></li>
-          <li class="servico">
+          <li class="servico" hidden>
             <span class="servico__linha"><h3 class="servico__nome">Harmonização Profissional</h3><i class="servico__pontos" aria-hidden="true"></i><span class="servico__preco"><small>R$</small>297</span></span>
             <p class="servico__texto">Para realinhar a sua energia com o seu propósito e o seu trabalho, com mais clareza, foco e prosperidade na carreira.</p>
             <details class="servico__mais"><summary>O que a sessão avalia</summary><ul><li>Bloqueios ligados à profissão, à prosperidade e ao propósito;</li><li>Crenças limitantes sobre merecimento, sucesso ou dinheiro;</li><li>Interferências de ambientes de trabalho densos ou competitivos;</li><li>Desalinhamento entre a sua vocação e o trabalho que você faz hoje.</li></ul></details>
@@ -141,18 +143,18 @@
             <p class="servico__texto">Para alinhar a sua energia com aquilo que você quer realizar e transformar intenção em resultado concreto.</p>
             <details class="servico__mais"><summary>O que a sessão avalia</summary><ul><li>A energia ligada ao objetivo que você deseja;</li><li>Bloqueios inconscientes que sabotam a realização;</li><li>Desalinhamentos entre o propósito, a emoção e o foco;</li><li>Sinais de escassez, medo ou dúvida que enfraquecem a criação.</li></ul></details>
             <a class="servico__agendar" data-servico="a Materialização de Objetivos">Agendar →</a></li>
-          <li class="servico">
+          <li class="servico" hidden>
             <span class="servico__linha"><h3 class="servico__nome">Harmonização de Ambientes</h3><i class="servico__pontos" aria-hidden="true"></i><span class="servico__preco"><small>R$</small>297</span></span>
             <p class="servico__texto">Para devolver equilíbrio e vitalidade à casa ou ao espaço de trabalho, com mais bem-estar, leveza e fluidez no que acontece ali.</p>
             <details class="servico__mais"><summary>O que a análise avalia</summary><ul><li>Pontos de baixa vibração ou acúmulo de energia;</li><li>Interferências geopáticas (redes telúricas, água subterrânea, campos eletromagnéticos);</li><li>Memórias ligadas a acontecimentos passados;</li><li>Desarmonia entre os elementos energéticos e emocionais do espaço.</li></ul></details>
             <a class="servico__agendar" data-servico="a Harmonização de Ambientes">Agendar →</a></li>
-          <li class="servico">
+          <li class="servico" hidden>
             <span class="servico__linha"><h3 class="servico__nome">Harmonização de Saúde</h3><i class="servico__pontos" aria-hidden="true"></i><span class="servico__preco"><small>R$</small>297</span></span>
             <p class="servico__texto">Um cuidado energético complementar para quando o estresse, as emoções guardadas e a sobrecarga mental começam a pesar no corpo.</p>
             <details class="servico__mais"><summary>O que a sessão avalia</summary><ul><li>Desalinhamentos nos chakras;</li><li>Bloqueios que reduzem a circulação da energia vital;</li><li>Pontos de estagnação energética;</li><li>Interferências sutis que enfraquecem a vitalidade.</li></ul><p class="servico__fecho">É um cuidado complementar: não substitui o acompanhamento médico.</p></details>
             <a class="servico__agendar" data-servico="a Harmonização de Saúde">Agendar →</a></li>
         </ul>
-        <p class="carta__rodape">Cada serviço tem o valor de R$ 297,00. Todos partem de uma análise radiestésica. Dia, horário e forma de pagamento são combinados no WhatsApp.</p>
+        <p class="carta__rodape">Todos partem de uma análise radiestésica. Valor, dia, horário e forma de pagamento são combinados no WhatsApp.</p>
       </div>
     </div>
 
