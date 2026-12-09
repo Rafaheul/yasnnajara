@@ -146,3 +146,6 @@
 @media (min-width: 700px) { .arco > .card__titulo.marca-adesivo--equilibra { top: -30px; } }
 /* quatro produtos: em telas médias ficam 2 e 2, para nenhum sobrar sozinho */
 @media (min-width: 700px) and (max-width: 1239px) { #produtos .vitrine__trilho { max-width: 660px; margin-left: auto; margin-right: auto; } }
+.arco .preco--mes { white-space: nowrap; }
+.arco .preco--mes small { margin-right: 3px; color: #F4E2B4; opacity: 1; font: italic 500 .62em/1 "Bodoni Moda", Georgia, serif; }
+.arco .preco--mes i { display: block; margin-top: 4px; font: 500 .64rem/1 Inter, sans-serif; color: rgba(255,248,236,.75); }

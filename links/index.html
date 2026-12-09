@@ -6,7 +6,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#F3E9D8">
 <title>Yasnnajára Alves · Links</title>
-<meta name="description" content="Consulta, tratamentos energéticos, Mapa das Deusas, Perfil de Mercado Lucrativo e e-books de Yasnnajára Alves.">
+<meta name="description" content="Consulta, Perfil de Mercado Lucrativo, Revista das Deusas, Equilibra e e-books de Yasnnajára Alves.">
 <meta property="og:title" content="Yasnnajára Alves · Desenvolvimento humano">
 <meta property="og:description" content="Escolha por onde começar.">
 <meta property="og:image" content="https://rafaheul.github.io/yasnnajara/assets/compartilhar.jpg?v=2">
@@ -18,8 +18,9 @@
 <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,600;1,6..96,500;1,6..96,600&family=Cormorant+Garamond:ital,wght@0,600;1,500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <!--
   PÁGINA DA BIO DO INSTAGRAM (23/11/2026)
-  Só redireciona: cada cartão leva a uma página. Para trocar um destino, mude o href
-  do cartão (ou o endereço em ../assets/central.js, para os que usam data-link).
+  Três partes (09/12/2026): COMPRAR (direto ao pagamento ou ao WhatsApp), CONHECER (os sites) e E-BOOKS.
+  Pagamentos: o endereço está no href de cada cartão. "?sck=bio" só marca na Hotmart que a venda veio daqui.
+  Sites: endereços em ../assets/central.js (data-link).
   O cartão "Novidade" no alto fica escondido: tire o "hidden" e troque o texto quando
   houver algo a divulgar (um post, uma live, uma promoção).
 -->
@@ -136,6 +137,48 @@ a { color: inherit; text-decoration: none; }
   background: rgba(233,211,160,.25); font: italic 500 1.05rem/1.35 "Cormorant Garamond", Georgia, serif; color: var(--tinta); }
 .novidade b { display: block; font: 600 .6rem/1.3 Inter, sans-serif; font-style: normal; letter-spacing: .2em; text-transform: uppercase; color: var(--bronze); margin-bottom: 2px; }
 
+/* ---------- 09/12/2026: comprar, conhecer, e-books ---------- */
+h2.chama { margin: 34px 0 14px; } .topo + .novidade + .parte h2.chama, .parte:first-of-type h2.chama { margin-top: 22px; }
+.parte__nota { margin: -4px 0 16px; text-align: center; font: italic 500 1.02rem/1.35 "Cormorant Garamond", Georgia, serif; color: var(--tinta-suave); text-wrap: balance; }
+.cam--compra { grid-template-columns: 60px 1fr auto; }
+.cam--compra.cam--destaque { grid-template-columns: 74px 1fr auto; }
+.cam--compra:not(.cam--destaque) .preco { color: #6A4E1D; }
+.preco i { align-self: flex-end; margin-left: 3px; font: 500 .68rem/1.2 Inter, sans-serif; color: var(--tinta-suave); }
+.cam__botao { padding: 10px 14px; border-radius: 99px; font: 600 .78rem/1 Inter, sans-serif; color: #FFFBF4; white-space: nowrap;
+  background: linear-gradient(120deg, #7E5F2B, #B08C4E 50%, #7E5F2B); box-shadow: 0 6px 14px rgba(140,107,51,.3); transition: transform .45s var(--mola), box-shadow .45s; }
+@media (hover: hover) { .cam:hover .cam__botao { transform: scale(1.05); box-shadow: 0 8px 18px rgba(140,107,51,.45); } }
+.cam__lado { display: flex; flex-direction: column; align-items: center; gap: 9px; }
+.cam__lado .preco { margin: 0; font-size: 1.28rem; flex-wrap: wrap; justify-content: center; }
+.cam__lado .preco i { flex-basis: 100%; margin: 3px 0 0; text-align: center; }
+.cam__lado { max-width: 92px; }
+.cam--compra { min-height: 0; padding: 10px 12px 10px 10px; gap: 11px; }
+.cam--compra.cam--destaque { min-height: 0; padding: 12px; }
+.cam--compra .cam__titulo { font-size: 1.2rem; } .cam--compra .cam__texto { font-size: .76rem; line-height: 1.35; }
+.cam--compra.cam--destaque .cam__titulo { font-size: 1.32rem; }
+.cam--compra .cam__olho { letter-spacing: .12em; }
+.retrato { zoom: .74; } .nome { margin-top: 26px; } .nome em { font-size: 2.2rem; } .tag { margin-top: 9px; }
+.cam__foto--liz img { transform: scale(1.75); transform-origin: 38% 24%; }
+.sitios { margin: 0; padding: 2px 16px; list-style: none; border-radius: 18px; background: rgba(255,251,244,.62); box-shadow: 0 0 0 1px rgba(184,148,90,.3); }
+.sitios li + li { border-top: 1px solid rgba(184,148,90,.24); }
+.sitio { display: grid; grid-template-columns: 1fr 28px; align-items: center; gap: 12px; min-height: 58px; padding: 10px 0; }
+.sitio__nome { display: block; font: 600 1.14rem/1.15 "Cormorant Garamond", Georgia, serif; }
+.sitio__sub { display: block; margin-top: 2px; font-size: .78rem; line-height: 1.35; color: var(--tinta-suave); }
+.sitio__selo { display: inline-block; margin-left: 8px; padding: 3px 7px; border-radius: 99px; vertical-align: 2px; white-space: nowrap;
+  font: 600 .54rem/1.2 Inter, sans-serif; letter-spacing: .12em; text-transform: uppercase; background: #E9D3A0; }
+.sitio .cam__seta { width: 28px; height: 28px; }
+@media (hover: hover) { .sitio:hover .sitio__nome { color: var(--bronze); } .sitio:hover .cam__seta { transform: translateX(2px); } }
+.livros { display: flex; flex-wrap: wrap; justify-content: center; gap: 20px 12px; margin: 0; padding: 0; list-style: none; }
+.livros li { width: calc((100% - 24px) / 3); }
+.livro { display: block; text-align: center; transition: transform .45s var(--mola); }
+.livro img { display: block; width: 100%; height: auto; border-radius: 6px; box-shadow: 0 0 0 1px rgba(184,148,90,.4), 0 10px 20px rgba(59,46,32,.2); }
+.livro__deusa { display: block; margin-top: 9px; font: 600 1.1rem/1.1 "Cormorant Garamond", Georgia, serif; }
+.livro__titulo { display: block; margin-top: 2px; min-height: 2.6em; font-size: .72rem; line-height: 1.3; color: var(--tinta-suave); text-wrap: balance; }
+.livro__preco { display: inline-block; margin-top: 6px; padding: 6px 12px; border-radius: 99px; font: 600 .74rem/1 Inter, sans-serif; color: #6A4E1D; box-shadow: inset 0 0 0 1px rgba(140,107,51,.55); background: rgba(255,251,244,.8); }
+.livro:active { transform: scale(.97); }
+@media (hover: hover) { .livro:hover { transform: translateY(-4px); } .livro:hover .livro__preco { background: linear-gradient(120deg, #7E5F2B, #B08C4E 50%, #7E5F2B); color: #FFFBF4; } }
+.sitio:focus-visible, .livro:focus-visible { outline: 2px solid var(--bronze); outline-offset: 3px; border-radius: 8px; }
+@media (max-width: 359px) { .cam--compra, .cam--compra.cam--destaque { grid-template-columns: 54px 1fr; } .cam--compra .cam__foto { width: 54px; } .cam__lado { grid-column: 2; max-width: none; flex-direction: row; justify-self: start; } }
+
 /* ---------- pé ---------- */
 .pe { margin-top: 30px; text-align: center; }
 .pe__redes { display: flex; justify-content: center; gap: 12px; }
@@ -178,71 +221,95 @@ a { color: inherit; text-decoration: none; }
     <p class="tag sobe" style="--i:2">Desenvolvimento humano · Quebra de padrões</p>
   </header>
 
-  <p class="chama sobe" style="--i:3">Escolha por onde começar</p>
-
   <a class="novidade sobe" style="--i:3" href="#" hidden><b>Novidade</b>Texto da novidade da semana</a>
 
+  <section class="parte" aria-labelledby="t-comprar">
+  <h2 class="chama sobe" id="t-comprar" style="--i:3">Comprar agora</h2>
   <ul class="lista">
     <li class="sobe" style="--i:4">
-      <a class="cam cam--destaque" href="../consultas.html">
+      <a class="cam cam--compra cam--destaque" data-zap="Olá, Yasnnajára! Vim pelo Instagram e quero marcar a consulta de quebra de padrões.">
         <span class="cam__foto"><img src="../assets/porta-consulta.webp" alt="" width="800" height="1200"></span>
         <span>
           <span class="cam__olho">Online · 1 hora</span>
           <span class="cam__titulo">Consulta de quebra de padrões</span>
-          <span class="preco"><small>R$</small>297</span>
         </span>
-        <span class="cam__seta" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h13M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+        <span class="cam__lado"><span class="preco"><small>R$</small>297</span><span class="cam__botao">Agendar</span></span>
       </a>
     </li>
     <li class="sobe" style="--i:5">
-      <a class="cam" href="../index.html#servicos">
-        <span class="cam__foto"><img src="../assets/porta-servicos.webp" alt="" width="800" height="1200" style="object-position: 50% 34%"></span>
-        <span>
-          <span class="cam__olho">Serviços</span>
-          <span class="cam__titulo">Tratamentos energéticos</span>
-          <span class="cam__texto">Chakras, divórcio energético e materialização de objetivos.</span>
-        </span>
-        <span class="cam__seta" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h13M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-      </a>
-    </li>
-    <li class="sobe" style="--i:6">
-      <a class="cam" data-link="metodo">
-        <span class="cam__foto"><img src="../assets/porta-metodo.webp" alt="" width="800" height="1200" loading="lazy"></span>
-        <span>
-          <span class="cam__olho">Método das Deusas<span class="cam__selo">Comece grátis</span></span>
-          <span class="cam__titulo">Primeiro Mapa das Deusas</span>
-          <span class="cam__texto">Qual deusa está no comando e qual ficou na sombra.</span>
-        </span>
-        <span class="cam__seta" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h13M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-      </a>
-    </li>
-    <li class="sobe" style="--i:7">
-      <a class="cam" data-link="perfil">
-        <span class="cam__foto"><img src="../assets/porta-perfil.webp" alt="" width="800" height="1200" loading="lazy"></span>
+      <a class="cam cam--compra" href="https://pay.hotmart.com/J108860546D?sck=bio">
+        <span class="cam__foto"><img src="../assets/porta-perfil.webp" alt="" width="800" height="1200" style="object-position: 50% 22%"></span>
         <span>
           <span class="cam__olho">Transição de carreira</span>
           <span class="cam__titulo">Perfil de Mercado Lucrativo</span>
-          <span class="cam__texto">O seu nicho e o caminho até a primeira venda.</span>
+          <span class="cam__texto">O seu nicho e a primeira venda, em PDF.</span>
         </span>
-        <span class="cam__seta" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h13M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+        <span class="cam__lado"><span class="preco"><small>R$</small>47</span><span class="cam__botao">Comprar</span></span>
       </a>
     </li>
-    <li class="sobe" style="--i:8">
-      <a class="cam" href="https://deusas.yasnnajara.com.br/#no-seu-ritmo" target="_blank" rel="noopener">
-        <span class="cam__foto cam__foto--livros">
-          <img src="https://deusas.yasnnajara.com.br/assets/ebooks/atena-capa.webp" alt="" width="480" height="679" loading="lazy">
-          <img src="https://deusas.yasnnajara.com.br/assets/ebooks/afrodite-capa.webp" alt="" width="480" height="679" loading="lazy">
-          <img src="https://deusas.yasnnajara.com.br/assets/ebooks/persefone-capa.webp" alt="" width="480" height="679" loading="lazy">
-        </span>
+    <li class="sobe" style="--i:6">
+      <a class="cam cam--compra" href="https://pay.hotmart.com/H108866449O?sck=bio">
+        <span class="cam__foto"><img src="../assets/porta-metodo.webp" alt="" width="800" height="1200" style="object-position: 50% 40%"></span>
         <span>
-          <span class="cam__olho">Método das Deusas · R$ 9,99</span>
-          <span class="cam__titulo">E-books das deusas</span>
-          <span class="cam__texto">Um guia de cada deusa, com práticas do dia a dia.</span>
+          <span class="cam__olho">Método das Deusas</span>
+          <span class="cam__titulo">Revista das Deusas</span>
+          <span class="cam__texto">O seu mapa completo em PDF. Pague e faça o mapa em seguida.</span>
         </span>
-        <span class="cam__seta" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h13M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+        <span class="cam__lado"><span class="preco"><small>R$</small>47</span><span class="cam__botao">Comprar</span></span>
+      </a>
+    </li>
+    <li class="sobe" style="--i:7">
+      <a class="cam cam--compra" href="https://pay.kiwify.com.br/r7d4F7o">
+        <span class="cam__foto cam__foto--liz"><img src="../assets/porta-equilibra.webp?v=202612091800" alt="" width="800" height="1200"></span>
+        <span>
+          <span class="cam__olho">Para radiestesistas</span>
+          <span class="cam__titulo">Equilibra</span>
+          <span class="cam__texto">Relatórios em PDF com a sua marca.</span>
+        </span>
+        <span class="cam__lado"><span class="preco"><small>R$</small>36,90<i>/mês</i></span><span class="cam__botao">Comprar</span></span>
       </a>
     </li>
   </ul>
+  </section>
+
+  <section class="parte" aria-labelledby="t-conhecer">
+  <h2 class="chama" id="t-conhecer">Conhecer antes</h2>
+  <ul class="sitios">
+    <li><a class="sitio" data-link="metodo"><span><span class="sitio__nome">Método das Deusas<b class="sitio__selo">Comece grátis</b></span><span class="sitio__sub">Faça o seu primeiro mapa</span></span><span class="cam__seta" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h13M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a></li>
+    <li><a class="sitio" data-link="perfil"><span><span class="sitio__nome">Perfil de Mercado Lucrativo</span><span class="sitio__sub">Como funciona e o que você recebe</span></span><span class="cam__seta" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h13M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a></li>
+    <li><a class="sitio" data-link="equilibra"><span><span class="sitio__nome">Equilibra</span><span class="sitio__sub">Conheça o app por dentro</span></span><span class="cam__seta" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h13M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a></li>
+    <li><a class="sitio" href="../consultas.html"><span><span class="sitio__nome">Consulta de quebra de padrões</span><span class="sitio__sub">Como é a sessão</span></span><span class="cam__seta" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h13M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a></li>
+    <li><a class="sitio" href="../index.html#servicos"><span><span class="sitio__nome">Tratamentos energéticos</span><span class="sitio__sub">Chakras, divórcio energético e materialização de objetivos</span></span><span class="cam__seta" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h13M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a></li>
+  </ul>
+  </section>
+
+  <section class="parte" aria-labelledby="t-ebooks">
+  <h2 class="chama" id="t-ebooks">E-books das deusas</h2>
+  <p class="parte__nota">Um guia para cada deusa, com práticas do dia a dia. Toque na capa para comprar.</p>
+  <ul class="livros">
+    <li><a class="livro" href="https://pay.hotmart.com/C108188273G?sck=bio" aria-label="Comprar o e-book Um Caminho Só Seu, Ártemis, por R$ 9,99">
+      <img src="https://deusas.yasnnajara.com.br/assets/ebooks/artemis-capa.webp" alt="" width="480" height="679" loading="lazy">
+      <span class="livro__deusa">Ártemis</span><span class="livro__titulo">Um Caminho Só Seu</span><span class="livro__preco">R$ 9,99</span></a></li>
+    <li><a class="livro" href="https://pay.hotmart.com/E108188311S?sck=bio" aria-label="Comprar o e-book A Estratégia e a Armadura, Atena, por R$ 9,99">
+      <img src="https://deusas.yasnnajara.com.br/assets/ebooks/atena-capa.webp" alt="" width="480" height="679" loading="lazy">
+      <span class="livro__deusa">Atena</span><span class="livro__titulo">A Estratégia e a Armadura</span><span class="livro__preco">R$ 9,99</span></a></li>
+    <li><a class="livro" href="https://pay.hotmart.com/Q108188340A?sck=bio" aria-label="Comprar o e-book Um Centro Para Voltar, Héstia, por R$ 9,99">
+      <img src="https://deusas.yasnnajara.com.br/assets/ebooks/hestia-capa.webp" alt="" width="480" height="679" loading="lazy">
+      <span class="livro__deusa">Héstia</span><span class="livro__titulo">Um Centro Para Voltar</span><span class="livro__preco">R$ 9,99</span></a></li>
+    <li><a class="livro" href="https://pay.hotmart.com/H108188363R?sck=bio" aria-label="Comprar o e-book Parceria Sem Se Perder, Hera, por R$ 9,99">
+      <img src="https://deusas.yasnnajara.com.br/assets/ebooks/hera-capa.webp" alt="" width="480" height="679" loading="lazy">
+      <span class="livro__deusa">Hera</span><span class="livro__titulo">Parceria Sem Se Perder</span><span class="livro__preco">R$ 9,99</span></a></li>
+    <li><a class="livro" href="https://pay.hotmart.com/Q108188384G?sck=bio" aria-label="Comprar o e-book Quem Cuida de Você, Deméter, por R$ 9,99">
+      <img src="https://deusas.yasnnajara.com.br/assets/ebooks/demeter-capa.webp" alt="" width="480" height="679" loading="lazy">
+      <span class="livro__deusa">Deméter</span><span class="livro__titulo">Quem Cuida de Você</span><span class="livro__preco">R$ 9,99</span></a></li>
+    <li><a class="livro" href="https://pay.hotmart.com/N108188399J?sck=bio" aria-label="Comprar o e-book O Que Você Quer, Perséfone, por R$ 9,99">
+      <img src="https://deusas.yasnnajara.com.br/assets/ebooks/persefone-capa.webp" alt="" width="480" height="679" loading="lazy">
+      <span class="livro__deusa">Perséfone</span><span class="livro__titulo">O Que Você Quer</span><span class="livro__preco">R$ 9,99</span></a></li>
+    <li><a class="livro" href="https://pay.hotmart.com/E108188420M?sck=bio" aria-label="Comprar o e-book O Prazer Que Ficou Para Depois, Afrodite, por R$ 9,99">
+      <img src="https://deusas.yasnnajara.com.br/assets/ebooks/afrodite-capa.webp" alt="" width="480" height="679" loading="lazy">
+      <span class="livro__deusa">Afrodite</span><span class="livro__titulo">O Prazer Que Ficou Para Depois</span><span class="livro__preco">R$ 9,99</span></a></li>
+  </ul>
+  </section>
 
   <footer class="pe sobe" style="--i:9">
     <div class="pe__redes">
