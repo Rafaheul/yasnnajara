@@ -2,6 +2,7 @@
 *
 !.gitignore
 !.nojekyll
+!CNAME
 !index.html
 !consultas.html
 !assets/
