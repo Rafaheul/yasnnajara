@@ -8,7 +8,7 @@ window.CENTRAL = {
 
   metodo:   "https://rafaheul.github.io/metodo-deusas-demo/",
   essenza:  "https://club-energiza.vercel.app/",   // Círculo Essenza (hoje é o formulário de cadastro do Club Energiza)
-  perfil:   "https://perfil-de-mercado.vercel.app/",   // Perfil de Mercado Lucrativo: página de vendas (aberta em 23/11/2026)
+  perfil:   "https://perfil.yasnnajara.com.br/",   // Perfil de Mercado Lucrativo: página de vendas (aberta em 23/11/2026; endereço próprio desde 09/12/2026)
   instagram:"https://instagram.com/yasnnajara_alves",
 
   // Produtos que ainda não abriram para o público. O cartão vira "Em breve" e o clique
