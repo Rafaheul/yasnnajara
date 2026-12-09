@@ -5,6 +5,8 @@
 !CNAME
 !index.html
 !consultas.html
+!robots.txt
+!sitemap.xml
 !assets/
 assets/*
 !assets/*.css
