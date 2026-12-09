@@ -136,3 +136,13 @@
   .arco > .card__titulo.marca-adesivo--metodo, .arco.ativo > .card__titulo.marca-adesivo--metodo { right: -10px; left: auto; }
   .arco > .card__titulo.marca-adesivo--perfil, .arco.ativo > .card__titulo.marca-adesivo--perfil { left: auto; right: -10px; }
 }
+
+/* Equilibra (09/12/2026): logo colorida + nome, no alto à direita */
+.marca-adesivo--equilibra { background: #fff; }
+.marca-adesivo--equilibra img { width: 38px; height: auto; display: block; }
+.marca-adesivo--equilibra b { font: 600 1.35rem/1 "Bodoni Moda", "Playfair Display", Georgia, serif; font-variation-settings: "opsz" 18; letter-spacing: -.01em; color: #1F2A30; }
+.arco > .card__titulo.marca-adesivo--equilibra, .arco.ativo > .card__titulo.marca-adesivo--equilibra { left: auto; right: -14px; transform: rotate(4deg); }
+@media (max-width: 699px) { .arco > .card__titulo.marca-adesivo--equilibra, .arco.ativo > .card__titulo.marca-adesivo--equilibra { right: -10px; } }
+@media (min-width: 700px) { .arco > .card__titulo.marca-adesivo--equilibra { top: -30px; } }
+/* quatro produtos: em telas médias ficam 2 e 2, para nenhum sobrar sozinho */
+@media (min-width: 700px) and (max-width: 1239px) { #produtos .vitrine__trilho { max-width: 660px; margin-left: auto; margin-right: auto; } }

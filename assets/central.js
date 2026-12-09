@@ -9,6 +9,7 @@ window.CENTRAL = {
   metodo:   "https://deusas.yasnnajara.com.br/",
   essenza:  "https://club-energiza.vercel.app/",   // Círculo Essenza (hoje é o formulário de cadastro do Club Energiza)
   perfil:   "https://perfil.yasnnajara.com.br/",   // Perfil de Mercado Lucrativo: página de vendas (aberta em 23/11/2026; endereço próprio desde 09/12/2026)
+  equilibra:"https://www.equilibrapro.com.br/",    // Equilibra: página de vendas do aplicativo (o botão "Assinar agora" de lá leva à Kiwify)
   instagram:"https://instagram.com/yasnnajara_alves",
 
   // Produtos que ainda não abriram para o público. O cartão vira "Em breve" e o clique
@@ -42,7 +43,7 @@ window.CENTRAL = {
     });
   });
 
-  var mapa = { metodo: C.metodo, essenza: C.essenza, perfil: C.perfil, instagram: C.instagram, whatsapp: zap };
+  var mapa = { metodo: C.metodo, essenza: C.essenza, perfil: C.perfil, equilibra: C.equilibra, instagram: C.instagram, whatsapp: zap };
   Object.keys(espera).forEach(function (k) {
     mapa["espera-" + k] = C.whatsapp ? "https://wa.me/" + C.whatsapp + "?text=" + encodeURIComponent(espera[k]) : "";
   });
