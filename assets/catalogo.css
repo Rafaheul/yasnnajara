@@ -165,3 +165,26 @@ html { overflow-x: clip; }
 .carta__lista--sem-precos .servico__preco, .carta__lista--sem-precos .servico__pontos { display: none; }
 /* com 3 serviços à mostra: lado a lado no computador (tirar --tres quando voltarem os outros) */
 @media (min-width: 920px) { .carta__lista--tres { grid-template-columns: repeat(3, 1fr); column-gap: 40px; } }
+
+/* 09/12/2026: acompanhamento de 2 meses, segundo cartão em destaque, logo abaixo da consulta */
+.servico-destaque:has(+ .servico-destaque) { margin-bottom: 18px; }
+.servico-destaque--plano { scroll-margin-top: 16px; }
+.servico-destaque--plano .servico-destaque__foto { object-position: 50% 12%; }
+.plano__itens { list-style: none; margin: 0 0 18px; padding: 14px 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 0;
+  border: solid rgba(233,211,160,.28); border-width: 1px 0; }
+.plano__itens li { display: flex; align-items: center; gap: 10px; padding: 0 14px; font-size: .8rem; line-height: 1.35; color: rgba(255,248,236,.82); }
+.plano__itens li + li { border-left: 1px solid rgba(233,211,160,.28); }
+.plano__itens li:first-child { padding-left: 0; }
+.plano__itens li:last-child { padding-right: 0; }
+.plano__itens b { font: 600 1.9rem/1 "Bodoni Moda", Georgia, serif; font-variation-settings: "opsz" 28; font-variant-numeric: lining-nums; color: #F4E2B4; }
+@media (max-width: 700px) {
+  .plano__itens li { flex-direction: column; align-items: flex-start; gap: 4px; padding: 0 10px; font-size: .76rem; }
+}
+@media (max-width: 520px) {
+  .servico-destaque--plano .servico-destaque__texto { display: contents; }
+  .servico-destaque--plano .servico-destaque__foto { grid-row: 1 / span 3; }
+  .servico-destaque--plano .servico-destaque__olho { align-self: end; }
+  .servico-destaque--plano { row-gap: 4px; }
+  .servico-destaque--plano .plano__itens { grid-column: 1 / -1; margin: 8px 0 12px; }
+}
+@media (max-width: 380px) { .servico-destaque--plano h3 { font-size: 1.34rem; } .servico-destaque--plano .plano__itens li { padding: 0 8px; } }

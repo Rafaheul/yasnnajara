@@ -5,7 +5,8 @@
   // cada serviço abre o WhatsApp já com o nome do serviço na mensagem
   document.querySelectorAll('[data-servico]').forEach(function (a) {
     if (!C.whatsapp) { a.removeAttribute('href'); return; }
-    var msg = 'Olá, Yasnnajára! Vim pelo site e quero agendar ' + a.getAttribute('data-servico') + '.';
+    // data-mensagem: texto próprio, para quando não é "agendar"
+    var msg = a.getAttribute('data-mensagem') || 'Olá, Yasnnajára! Vim pelo site e quero agendar ' + a.getAttribute('data-servico') + '.';
     a.href = 'https://wa.me/' + C.whatsapp + '?text=' + encodeURIComponent(msg);
     a.target = '_blank'; a.rel = 'noopener';
   });
