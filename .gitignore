@@ -18,3 +18,8 @@ assets/*
 !links/
 links/*
 !links/index.html
+!presentes/
+presentes/*
+!presentes/index.html
+!presentes/*.pdf
+!presentes/*.webp

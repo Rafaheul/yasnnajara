@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex"><!-- de propósito: o link chega pelo direct do Instagram -->
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#F3E9D8">
+<title>Presentes · Yasnnajára Alves</title>
+<meta name="description" content="Dois materiais em PDF de presente: VALOR e o Guia de Aterramento.">
+<meta property="og:title" content="Um presente da Yasnnajára para você">
+<meta property="og:description" content="VALOR e o Guia de Aterramento, em PDF.">
+<meta property="og:image" content="https://yasnnajara.com.br/assets/compartilhar.jpg?v=2">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<link rel="icon" href="../assets/logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,600;1,6..96,600&family=Cormorant+Garamond:ital,wght@0,600;1,500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<!--
+  PÁGINA DE PRESENTES (10/12/2026)
+  Links para o direct:  /presentes/?p=valor   e   /presentes/?p=aterramento  (o escolhido aparece primeiro)
+  Contatos: vão para o Supabase (servidor/presentes.sql precisa ser rodado uma vez).
+  Se o banco falhar, a pessoa recebe os PDFs do mesmo jeito. Em teste local (localhost) nada é enviado.
+-->
+<style>
+:root { --areia:#F3E9D8; --papel:#FFFBF4; --tinta:#3B2E20; --suave:#6B5942; --dourado:#B8945A; --bronze:#80602C; --mola:cubic-bezier(.22,1,.36,1); }
+*,*::before,*::after { box-sizing:border-box; }
+html { -webkit-text-size-adjust:100%; }
+body { margin:0; min-height:100vh; color:var(--tinta); font:400 16px/1.5 Inter,-apple-system,"Segoe UI",sans-serif; -webkit-font-smoothing:antialiased;
+  background:linear-gradient(rgba(243,233,216,.6),rgba(243,233,216,.6)),url("../assets/papel.webp") repeat var(--areia); background-size:auto,512px; }
+[hidden] { display:none !important; }
+a { color:inherit; }
+:focus-visible { outline:2px solid var(--bronze); outline-offset:3px; }
+.pagina { width:min(1040px,100%); margin:0 auto; padding:max(22px,env(safe-area-inset-top)) 20px max(32px,env(safe-area-inset-bottom)); }
+.marca { display:flex; align-items:center; justify-content:center; gap:10px; text-decoration:none; font:600 1.15rem/1 "Cormorant Garamond",Georgia,serif; }
+.marca img { width:34px; height:34px; object-fit:contain; }
+.abre { text-align:center; margin:26px auto 26px; max-width:560px; }
+h1 { margin:0; font:italic 600 clamp(2.15rem,9vw,3.3rem)/1.06 "Bodoni Moda",Didot,Georgia,serif; font-variation-settings:"opsz" 28; letter-spacing:-.01em; text-wrap:balance;
+  background:linear-gradient(100deg,#6A4E1D,#A07A3C 45%,#6A4E1D); -webkit-background-clip:text; background-clip:text; color:transparent; padding-bottom:.08em; }
+.abre p { margin:12px 0 0; font:italic 500 1.22rem/1.38 "Cormorant Garamond",Georgia,serif; color:var(--suave); text-wrap:balance; }
+
+.grade { display:grid; gap:26px; }
+.presentes { display:flex; flex-direction:column; gap:14px; margin:0; padding:0; list-style:none; }
+.presente { display:grid; grid-template-columns:104px 1fr; gap:16px; align-items:center; padding:14px; border-radius:20px; background:rgba(255,251,244,.88);
+  box-shadow:0 0 0 1px rgba(184,148,90,.38),0 10px 26px rgba(59,46,32,.09); }
+.presente img { display:block; width:104px; height:auto; border-radius:7px; box-shadow:0 0 0 1px rgba(184,148,90,.4),0 10px 20px rgba(59,46,32,.22); }
+.presente h2 { margin:0; font:600 1.5rem/1.08 "Cormorant Garamond",Georgia,serif; }
+.presente p { margin:6px 0 0; font-size:.9rem; line-height:1.45; color:var(--suave); }
+.presente small { display:block; margin-top:8px; font-size:.78rem; color:var(--bronze); font-weight:500; }
+.baixar { display:none; margin-top:12px; }
+.aberto .baixar { display:inline-flex; } .aberto .presente small { display:none; }
+
+.botao,.baixar { align-items:center; justify-content:center; min-height:46px; padding:12px 20px; border:0; border-radius:99px; cursor:pointer; text-decoration:none;
+  font:600 .95rem/1.1 Inter,sans-serif; color:#FFFBF4; background:linear-gradient(120deg,#6E5124,#94703A 50%,#6E5124); box-shadow:0 8px 18px rgba(140,107,51,.3); transition:transform .4s var(--mola),box-shadow .4s; }
+.botao:active,.baixar:active { transform:scale(.97); }
+@media (hover:hover) { .botao:hover,.baixar:hover { transform:translateY(-2px); box-shadow:0 12px 24px rgba(140,107,51,.42); } }
+.botao { display:flex; width:100%; min-height:54px; font-size:1.02rem; }
+.botao[disabled] { opacity:.7; cursor:wait; }
+
+.caixa { padding:24px 20px; border-radius:22px; background:var(--papel); box-shadow:0 0 0 1px rgba(184,148,90,.45),0 18px 40px rgba(59,46,32,.13); }
+.caixa h2 { margin:0 0 16px; font:600 1.55rem/1.15 "Cormorant Garamond",Georgia,serif; text-wrap:balance; }
+label.campo { display:block; margin:0 0 14px; font-weight:500; font-size:.9rem; }
+.campo input { display:block; width:100%; margin-top:6px; padding:13px 14px; border-radius:12px; border:1px solid #A98F66; background:#fff; color:var(--tinta); font:400 16px/1.3 Inter,sans-serif; }
+.campo input[aria-invalid="true"] { border-color:#9B2C2C; }
+.erro { display:block; margin-top:6px; font-size:.84rem; font-weight:500; color:#9B2C2C; }
+.aceite { display:flex; gap:11px; align-items:flex-start; margin:2px 0 18px; font-size:.9rem; line-height:1.4; cursor:pointer; }
+.aceite input { flex:none; width:22px; height:22px; margin:0; accent-color:var(--bronze); }
+.nota { margin:14px 0 0; font-size:.8rem; line-height:1.45; color:var(--suave); }
+.mel { position:absolute; left:-9999px; }
+
+#pronto-t:focus { outline:none; }
+.pronto p { margin:0 0 14px; }
+.pronto .nota { margin-bottom:0; }
+.depois { margin-top:22px; padding:22px 20px; border-radius:20px; color:#FFF8EC; background:linear-gradient(135deg,#742A3C,#3F121E); box-shadow:0 0 0 1px rgba(224,200,152,.5),0 14px 30px rgba(36,26,15,.24); }
+.depois h2 { margin:0 0 8px; font:600 1.5rem/1.12 "Cormorant Garamond",Georgia,serif; }
+.depois p { margin:0 0 16px; font-size:.94rem; color:rgba(255,248,236,.92); }
+.depois a { display:inline-flex; align-items:center; min-height:46px; padding:12px 20px; border-radius:99px; text-decoration:none; font:600 .95rem/1.1 Inter,sans-serif; color:#3B2E20; background:#EBD6A6; }
+.depois a:focus-visible { outline-color:#F4E2B4; }
+.pe { margin-top:34px; text-align:center; font-size:.86rem; color:var(--suave); }
+.pe a { display:inline-block; padding:10px 8px; }
+
+@media (min-width:820px) {
+  .abre { margin:34px auto 38px; }
+  .grade { grid-template-columns:1.12fr 1fr; gap:40px; align-items:start; }
+  .presente { grid-template-columns:150px 1fr; gap:22px; padding:18px; } .presente img { width:150px; }
+  .presente h2 { font-size:1.8rem; } .presente p { font-size:.97rem; }
+  .caixa { padding:30px 28px; }
+}
+.anima .sobe { opacity:0; transform:translateY(16px); animation:sobe .8s var(--mola) forwards; animation-delay:calc(var(--i,0)*90ms + 80ms); }
+@keyframes sobe { to { opacity:1; transform:none; } }
+@media (prefers-reduced-motion:reduce) { .botao,.baixar { transition:none; } }
+</style>
+<script>if (!matchMedia("(prefers-reduced-motion: reduce)").matches) document.documentElement.classList.add("anima");</script>
+</head>
+<body>
+<main class="pagina">
+  <a class="marca" href="../index.html"><img src="../assets/logo.png" alt="" width="34" height="34">Yasnnajára Alves</a>
+
+  <header class="abre sobe" style="--i:0">
+    <h1>Um presente para você</h1>
+    <p>Dois materiais meus, em PDF, para ler no celular ou imprimir.</p>
+  </header>
+
+  <div class="grade" id="grade">
+    <ul class="presentes" id="presentes">
+      <li class="presente sobe" style="--i:1" data-p="valor">
+        <img src="capa-valor-7-padroes.webp" alt="Capa do VALOR" width="640" height="905">
+        <div>
+          <h2>VALOR</h2>
+          <p>Sete padrões que podem estar interferindo na sua relação com o dinheiro, um para cada deusa.</p>
+          <small>PDF, 13 páginas</small>
+          <a class="baixar" href="valor-7-padroes.pdf" target="_blank" rel="noopener" aria-label="Abrir o PDF do VALOR">Abrir o PDF</a>
+        </div>
+      </li>
+      <li class="presente sobe" style="--i:2" data-p="aterramento">
+        <img src="capa-guia-de-aterramento.webp" alt="Capa do Guia de Aterramento" width="640" height="905">
+        <div>
+          <h2>Guia de Aterramento</h2>
+          <p>Seis práticas curtas para voltar ao corpo quando a cabeça não para.</p>
+          <small>PDF, 11 páginas</small>
+          <a class="baixar" href="guia-de-aterramento.pdf" target="_blank" rel="noopener" aria-label="Abrir o PDF do Guia de Aterramento">Abrir o PDF</a>
+        </div>
+      </li>
+    </ul>
+
+    <div class="sobe" style="--i:3">
+      <form class="caixa" id="form" novalidate>
+        <h2>Para quem eu entrego?</h2>
+        <label class="campo">Seu primeiro nome
+          <input id="nome" name="nome" type="text" autocomplete="given-name" maxlength="60" aria-describedby="e-nome">
+          <span class="erro" id="e-nome" role="alert" hidden></span>
+        </label>
+        <label class="campo">Seu WhatsApp ou e-mail
+          <input id="contato" name="contato" type="text" autocomplete="email" autocapitalize="none" spellcheck="false" maxlength="120" aria-describedby="e-contato">
+          <span class="erro" id="e-contato" role="alert" hidden></span>
+        </label>
+        <label class="aceite"><input id="novidades" type="checkbox"><span>Quero receber os próximos presentes e novidades.</span></label>
+        <input class="mel" id="site" name="site" type="text" tabindex="-1" autocomplete="off" aria-hidden="true">
+        <button class="botao" id="enviar" type="submit">Receber os presentes</button>
+        <p class="nota">Guardo o seu contato para te reenviar o material se você precisar. Novidades, só se você marcar acima. Para sair da lista, é só me chamar no Instagram.</p>
+      </form>
+
+      <section id="pronto" aria-live="polite" hidden>
+        <div class="caixa pronto">
+          <h2 id="pronto-t" tabindex="-1">São seus.</h2>
+          <p>É só tocar em “Abrir o PDF” em cada um e salvar no seu celular.</p>
+          <p class="nota">Não abriu? Toque nos três pontinhos no alto da tela e escolha abrir no navegador.</p>
+        </div>
+        <div class="depois">
+          <h2>Qual deusa está regendo as suas escolhas hoje?</h2>
+          <p>Responda a cenas do dia a dia e receba o seu primeiro mapa. É grátis e leva cerca de 15 minutos.</p>
+          <a href="https://deusas.yasnnajara.com.br/">Descobrir minha deusa</a>
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <footer class="pe"><a href="https://instagram.com/yasnnajara_alves" target="_blank" rel="noopener">@yasnnajara_alves</a> · <a href="../index.html">yasnnajara.com.br</a></footer>
+</main>
+
+<script>
+(function () {
+  var BANCO = "https://woaxeamwhlebjjschfht.supabase.co", CHAVE = "sb_publishable_vc5hIVGtFP5bbRooEakcIQ_0ekYNERD"; // chave pública, a mesma do site das Deusas
+  var LOCAL = /^(localhost|127\.0\.0\.1|)$/.test(location.hostname);
+  var $ = function (i) { return document.getElementById(i); };
+  var ped = new URLSearchParams(location.search).get("p") || "";
+  var lista = $("presentes"), esc = lista.querySelector('[data-p="' + ped.replace(/[^a-z]/g, "") + '"]');
+  if (esc) lista.prepend(esc); else ped = "";
+
+  function abrir(nome, foco) {
+    $("form").hidden = true; $("pronto").hidden = false; $("grade").classList.add("aberto");
+    if (nome) $("pronto-t").textContent = "São seus, " + nome + ".";
+    if (foco) { $("pronto-t").focus({ preventScroll: true }); lista.scrollIntoView({ behavior: document.documentElement.classList.contains("anima") ? "smooth" : "auto", block: "start" }); }
+  }
+  try { var g = localStorage.getItem("presentes"); if (g !== null) abrir(g, false); } catch (e) {}
+
+  function erro(id, msg) {
+    var e = $("e-" + id); e.textContent = msg; e.hidden = !msg;
+    if (msg) $(id).setAttribute("aria-invalid", "true"); else $(id).removeAttribute("aria-invalid");
+    return !msg;
+  }
+  function contato(v) {
+    v = v.trim();
+    if (v.indexOf("@") > 0) return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v) ? v.toLowerCase() : "";
+    if (/[a-z]/i.test(v)) return "";
+    var n = v.replace(/\D/g, "").replace(/^0+/, "");
+    if (n.length === 10 || n.length === 11) return "55" + n;
+    return n.length >= 12 && n.length <= 15 ? n : "";
+  }
+  ["nome", "contato"].forEach(function (i) { $(i).addEventListener("input", function () { erro(i, ""); }); });
+
+  $("form").addEventListener("submit", function (ev) {
+    ev.preventDefault();
+    var nome = $("nome").value.trim().split(/\s+/)[0], c = contato($("contato").value);
+    var a = erro("nome", nome ? "" : "Escreva o seu nome.");
+    var b = erro("contato", c ? "" : "Escreva o WhatsApp com DDD ou o e-mail completo.");
+    if (!a || !b) { $(a ? "contato" : "nome").focus(); return; }
+    var bt = $("enviar"); bt.disabled = true; bt.textContent = "Abrindo...";
+    var fim = function () { try { localStorage.setItem("presentes", nome); } catch (e) {} abrir(nome, true); };
+    if (LOCAL || $("site").value) return fim();
+    var corta = new AbortController(), t = setTimeout(function () { corta.abort(); }, 6000);
+    fetch(BANCO + "/rest/v1/rpc/presentes_guardar", { method: "POST", signal: corta.signal, headers: { "Content-Type": "application/json", apikey: CHAVE },
+      body: JSON.stringify({ p_nome: nome, p_contato: c, p_presente: ped || "geral", p_novidades: $("novidades").checked }) })
+      .catch(function () {}).then(function () { clearTimeout(t); fim(); });
+  });
+})();
+</script>
+</body>
+</html>
