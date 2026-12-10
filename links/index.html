@@ -6,7 +6,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#F3E9D8">
 <title>Yasnnajára Alves · Links</title>
-<meta name="description" content="Consulta, Perfil de Mercado Lucrativo, Revista das Deusas, Equilibra e e-books de Yasnnajára Alves.">
+<meta name="description" content="Consulta, Perfil de Mercado Lucrativo, Mapa das Deusas, Equilibra e e-books de Yasnnajára Alves.">
 <meta property="og:title" content="Yasnnajára Alves · Desenvolvimento humano">
 <meta property="og:description" content="Escolha por onde começar.">
 <meta property="og:image" content="https://yasnnajara.com.br/assets/compartilhar.jpg?v=2">
@@ -179,6 +179,19 @@ h2.chama { margin: 34px 0 14px; } .topo + .novidade + .parte h2.chama, .parte:fi
 .sitio:focus-visible, .livro:focus-visible { outline: 2px solid var(--bronze); outline-offset: 3px; border-radius: 8px; }
 @media (max-width: 359px) { .cam--compra, .cam--compra.cam--destaque { grid-template-columns: 54px 1fr; } .cam--compra .cam__foto { width: 54px; } .cam__lado { grid-column: 2; max-width: none; flex-direction: row; justify-self: start; } }
 
+/* ---------- 10/12/2026: cada produto com a sua cor (dourado, vinho, verde), no mesmo jeito escuro da consulta ---------- */
+.cam--cor { color: #FFF8EC; background: linear-gradient(135deg, var(--cor-1), var(--cor-2)); box-shadow: 0 0 0 1px rgba(224,200,152,.5), 0 14px 30px rgba(36,26,15,.24); }
+.cam--ouro  { --cor-1: #8A6222; --cor-2: #634414; }
+.cam--vinho { --cor-1: #742A3C; --cor-2: #3F121E; }
+.cam--verde { --cor-1: #1F6350; --cor-2: #0D352A; }
+.cam--cor .cam__foto { box-shadow: 0 0 0 1px rgba(236,214,160,.7), 0 0 18px rgba(224,190,120,.22); }
+.cam--cor .cam__titulo { color: #FFF8EC; }
+.cam--cor .cam__olho { color: #F0DDB0; } .cam--ouro .cam__olho { color: #FBEBC4; }
+.cam--cor .cam__texto { color: rgba(255,248,236,.9); }
+.cam--compra.cam--cor .preco { color: #F8E8C0; }
+.cam--cor .preco i { color: rgba(255,248,236,.85); }
+.cam--ouro .cam__botao { color: #F8E8C0; background: linear-gradient(120deg, #2A1E10, #4A3620 50%, #2A1E10); box-shadow: 0 6px 14px rgba(36,26,15,.35); }
+@media (hover: hover) { .cam--cor:hover { box-shadow: 0 0 0 1px rgba(236,214,160,.85), 0 18px 36px rgba(36,26,15,.32); } }
 /* ---------- pé ---------- */
 .pe { margin-top: 30px; text-align: center; }
 .pe__redes { display: flex; justify-content: center; gap: 12px; }
@@ -237,7 +250,7 @@ h2.chama { margin: 34px 0 14px; } .topo + .novidade + .parte h2.chama, .parte:fi
       </a>
     </li>
     <li class="sobe" style="--i:5">
-      <a class="cam cam--compra" href="https://pay.hotmart.com/J108860546D?sck=bio">
+      <a class="cam cam--compra cam--cor cam--ouro" href="https://pay.hotmart.com/J108860546D?sck=bio">
         <span class="cam__foto"><img src="../assets/porta-perfil.webp" alt="" width="800" height="1200" style="object-position: 50% 22%"></span>
         <span>
           <span class="cam__olho">Transição de carreira</span>
@@ -248,18 +261,18 @@ h2.chama { margin: 34px 0 14px; } .topo + .novidade + .parte h2.chama, .parte:fi
       </a>
     </li>
     <li class="sobe" style="--i:6">
-      <a class="cam cam--compra" href="https://pay.hotmart.com/H108866449O?sck=bio">
+      <a class="cam cam--compra cam--cor cam--vinho" href="https://pay.hotmart.com/H108866449O?sck=bio">
         <span class="cam__foto"><img src="../assets/porta-metodo.webp" alt="" width="800" height="1200" style="object-position: 50% 40%"></span>
         <span>
           <span class="cam__olho">Método das Deusas</span>
-          <span class="cam__titulo">Revista das Deusas</span>
+          <span class="cam__titulo">Mapa das Deusas</span>
           <span class="cam__texto">O seu mapa completo em PDF. Pague e faça o mapa em seguida.</span>
         </span>
         <span class="cam__lado"><span class="preco"><small>R$</small>47</span><span class="cam__botao">Comprar</span></span>
       </a>
     </li>
     <li class="sobe" style="--i:7">
-      <a class="cam cam--compra" href="https://pay.kiwify.com.br/r7d4F7o">
+      <a class="cam cam--compra cam--cor cam--verde" href="https://pay.kiwify.com.br/r7d4F7o">
         <span class="cam__foto cam__foto--liz"><img src="../assets/porta-equilibra.webp?v=202612091800" alt="" width="800" height="1200"></span>
         <span>
           <span class="cam__olho">Para radiestesistas</span>
