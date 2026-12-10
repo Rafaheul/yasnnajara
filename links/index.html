@@ -192,6 +192,21 @@ h2.chama { margin: 34px 0 14px; } .topo + .novidade + .parte h2.chama, .parte:fi
 .cam--cor .preco i { color: rgba(255,248,236,.85); }
 .cam--ouro .cam__botao { color: #F8E8C0; background: linear-gradient(120deg, #2A1E10, #4A3620 50%, #2A1E10); box-shadow: 0 6px 14px rgba(36,26,15,.35); }
 @media (hover: hover) { .cam--cor:hover { box-shadow: 0 0 0 1px rgba(236,214,160,.85), 0 18px 36px rgba(36,26,15,.32); } }
+/* "Conhecer antes" nas mesmas cores dos cards de compra, em faixas mais baixas */
+.sitios--cor { display: flex; flex-direction: column; gap: 9px; padding: 0; background: none; box-shadow: none; border-radius: 0; }
+.sitios--cor li + li { border-top: 0; }
+.sitios--cor .sitio { min-height: 64px; padding: 11px 14px 11px 18px; border-radius: 16px; color: #FFF8EC;
+  background: linear-gradient(135deg, var(--cor-1), var(--cor-2)); box-shadow: 0 0 0 1px rgba(224,200,152,.45), 0 8px 18px rgba(36,26,15,.18);
+  transition: transform .45s var(--mola), box-shadow .45s var(--mola); }
+.sitio--noite { --cor-1: #3B2E20; --cor-2: #241A0F; }
+.sitio--azul { --cor-1: #2E4468; --cor-2: #16233B; }
+.sitios--cor .sitio__sub { color: rgba(255,248,236,.9); }
+.sitios--cor .sitio__selo { color: #3B2E20; }
+.sitios--cor .cam__seta { color: #F4E2B4; box-shadow: inset 0 0 0 1px rgba(244,226,180,.6); }
+.sitios--cor .sitio:active { transform: scale(.98); }
+.sitios--cor .sitio:focus-visible { border-radius: 16px; }
+@media (hover: hover) { .sitios--cor .sitio:hover { transform: translateY(-2px); box-shadow: 0 0 0 1px rgba(236,214,160,.85), 0 12px 24px rgba(36,26,15,.28); } .sitios--cor .sitio:hover .sitio__nome { color: #FFF8EC; } }
+
 /* ---------- pé ---------- */
 .pe { margin-top: 30px; text-align: center; }
 .pe__redes { display: flex; justify-content: center; gap: 12px; }
@@ -287,12 +302,12 @@ h2.chama { margin: 34px 0 14px; } .topo + .novidade + .parte h2.chama, .parte:fi
 
   <section class="parte" aria-labelledby="t-conhecer">
   <h2 class="chama" id="t-conhecer">Conhecer antes</h2>
-  <ul class="sitios">
-    <li><a class="sitio" data-link="metodo"><span><span class="sitio__nome">Método das Deusas<b class="sitio__selo">Comece grátis</b></span><span class="sitio__sub">Faça o seu primeiro mapa</span></span><span class="cam__seta" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h13M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a></li>
-    <li><a class="sitio" data-link="perfil"><span><span class="sitio__nome">Perfil de Mercado Lucrativo</span><span class="sitio__sub">Como funciona e o que você recebe</span></span><span class="cam__seta" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h13M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a></li>
-    <li><a class="sitio" data-link="equilibra"><span><span class="sitio__nome">Equilibra</span><span class="sitio__sub">Conheça o app por dentro</span></span><span class="cam__seta" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h13M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a></li>
-    <li><a class="sitio" href="../consultas.html"><span><span class="sitio__nome">Consulta de quebra de padrões</span><span class="sitio__sub">Como é a sessão</span></span><span class="cam__seta" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h13M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a></li>
-    <li><a class="sitio" href="../index.html#servicos"><span><span class="sitio__nome">Tratamentos energéticos</span><span class="sitio__sub">Chakras, divórcio energético e materialização de objetivos</span></span><span class="cam__seta" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h13M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a></li>
+  <ul class="sitios sitios--cor">
+    <li><a class="sitio cam--vinho" data-link="metodo"><span><span class="sitio__nome">Método das Deusas<b class="sitio__selo">Comece grátis</b></span><span class="sitio__sub">Faça o seu primeiro mapa</span></span><span class="cam__seta" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h13M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a></li>
+    <li><a class="sitio cam--ouro" data-link="perfil"><span><span class="sitio__nome">Perfil de Mercado Lucrativo</span><span class="sitio__sub">Como funciona e o que você recebe</span></span><span class="cam__seta" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h13M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a></li>
+    <li><a class="sitio cam--verde" data-link="equilibra"><span><span class="sitio__nome">Equilibra</span><span class="sitio__sub">Conheça o app por dentro</span></span><span class="cam__seta" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h13M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a></li>
+    <li><a class="sitio sitio--noite" href="../consultas.html"><span><span class="sitio__nome">Consulta de quebra de padrões</span><span class="sitio__sub">Como é a sessão</span></span><span class="cam__seta" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h13M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a></li>
+    <li><a class="sitio sitio--azul" href="../index.html#servicos"><span><span class="sitio__nome">Tratamentos energéticos</span><span class="sitio__sub">Chakras, divórcio energético e materialização de objetivos</span></span><span class="cam__seta" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h13M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a></li>
   </ul>
   </section>
 
